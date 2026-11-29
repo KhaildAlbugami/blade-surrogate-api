@@ -29,6 +29,9 @@ async def lifespan(app):
     t0 = time.perf_counter()
     STATE["model"] = Surrogate(config.MODELS_DIR, config.DEVICE)
     STATE["blades"] = BladeLibrary(config.DATA_DIR)
+    lib = STATE["blades"]                               # warm-up: the first prediction is slow (GPU kernels, memory), do it now
+    for m in ("2d", "3d"):
+        STATE["model"].predict(lib.get(lib.ids[0]), 40.0, 140_000, m)
     log.info("models loaded on %s in %.1f s", STATE["model"].dev, time.perf_counter() - t0)
     yield
     STATE.clear()
