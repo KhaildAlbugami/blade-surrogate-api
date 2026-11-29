@@ -6,8 +6,8 @@ minutes to hours; this API answers in milliseconds.
 For each blade and operating point it returns:
 
 - **Flow maps**: pressure, temperature, density, air speed and Mach number.
-  - `2d` model: the mid-height slice of the blade passage, 256 × 64 points (about 5 ms on a GPU).
-  - `3d` model: the whole blade, 32 heights from the bottom wall to the top wall, 32 × 256 × 64 points (about 40–70 ms on a GPU).
+  - `2d` model: the mid-height slice of the blade passage, 256 × 64 points (about 5 ms on a GPU, about 40 ms on a CPU).
+  - `3d` model: the whole blade, 32 heights from the bottom wall to the top wall, 32 × 256 × 64 points (about 40–70 ms on a GPU, about 1.1 s on a CPU).
 - **5 performance numbers**: pressure loss, exit flow angle, exit Mach number, shock position and shock strength.
 - **Warnings** when a prediction should be treated with care, for example inputs outside the training range or a rare shock pattern.
 
@@ -112,7 +112,7 @@ between its two usual positions. Inputs outside the training ranges are extrapol
 | `MAX_UPLOAD_MB` | `20` | Largest accepted blade file |
 | `MAX_BATCH` | `64` | Largest batch |
 
-One process holds all models (about 1.3 GB of memory, measured with a GPU). To serve more requests, run more containers behind a load balancer
+One process holds all models (about 0.55 GB of memory in the CPU container, about 1.3 GB with a GPU). To serve more requests, run more containers behind a load balancer
 rather than more workers in one container. Predictions inside one process run one at a time.
 
 ## Tests
