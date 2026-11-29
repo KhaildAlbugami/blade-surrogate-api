@@ -1,0 +1,12 @@
+.git
+.github
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.venv
+venv
+tools
+examples/output
+*.md
+!models/MODEL_CARD.md
+tests

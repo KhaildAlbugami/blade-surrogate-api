@@ -1,0 +1,10 @@
+# Runtime. PyTorch is installed separately (CPU or CUDA build), see the Dockerfile and README.
+fastapi==0.115.12
+uvicorn==0.24.0
+python-multipart==0.0.20
+pydantic==2.5.2
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.15.2
+scikit-learn==1.9.1   # must match the version the performance-number models were saved with
+joblib==1.5.3

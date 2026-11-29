@@ -1,0 +1,168 @@
+{
+ "inputs": [
+  "inlet_angle_deg",
+  "outlet_static_pressure_p2",
+  "incidence_deg",
+  "stagger_deg",
+  "max_thickness",
+  "max_thickness_pos",
+  "max_camber",
+  "max_camber_pos",
+  "pitch",
+  "solidity"
+ ],
+ "targets": [
+  "pressure_loss",
+  "outlet_flow_angle_deg",
+  "outlet_mach_number",
+  "shock_position",
+  "shock_strength"
+ ],
+ "fields": [
+  "pressure",
+  "temperature",
+  "density",
+  "velocity",
+  "mach"
+ ],
+ "input_ranges_train": {
+  "inlet_angle_deg": [
+   15.200000000000028,
+   68.80000000000003
+  ],
+  "outlet_static_pressure_p2": [
+   116783.333333334,
+   151023.785658431
+  ],
+  "incidence_deg": [
+   -20.49990149211137,
+   7.003676753801976
+  ],
+  "stagger_deg": [
+   10.354904174804688,
+   63.33351135253906
+  ],
+  "max_thickness": [
+   0.009786800481379,
+   0.0647406950592994
+  ],
+  "max_thickness_pos": [
+   0.5004542469978333,
+   0.7274921536445618
+  ],
+  "max_camber": [
+   0.0022392247337847,
+   0.0446073710918426
+  ],
+  "max_camber_pos": [
+   0.369044691324234,
+   0.623280942440033
+  ],
+  "pitch": [
+   0.4999849796295166,
+   0.9899978637695312
+  ],
+  "solidity": [
+   1.0747893402122544,
+   3.885975264698025
+  ]
+ },
+ "exit_pressures_simulated": [
+  116783,
+  117398,
+  118015,
+  118636,
+  119260,
+  119888,
+  120519,
+  121153,
+  121790,
+  122431,
+  123075,
+  123722,
+  124373,
+  125028,
+  125685,
+  126347,
+  127011,
+  127680,
+  128351,
+  129027,
+  129705,
+  130388,
+  131074,
+  131763,
+  132457,
+  133153,
+  133854,
+  134558,
+  135266,
+  135978,
+  136693,
+  137412,
+  138135,
+  138862,
+  139593,
+  140327,
+  141065,
+  141807,
+  142553,
+  143303,
+  144057,
+  144815,
+  145577,
+  146343,
+  147113,
+  147887,
+  148665,
+  149447,
+  150233,
+  151024,
+  151818
+ ],
+ "model_2d": {
+  "file": "unet2d_physics.pt",
+  "run": "phys_all",
+  "width": 32,
+  "params_M": 8.164677,
+  "test_mach_error_pct": 4.35,
+  "test_note": "average of 5 trained runs on 282 unseen-blade test runs (notebook 06)"
+ },
+ "model_3d": {
+  "file": "unet3d_slice_physics.pt",
+  "run": "slice_phys_s0",
+  "width": 32,
+  "params_M": 8.164805,
+  "norm_mean": [
+   100.94769287109375,
+   312.56915283203125,
+   1.115548014640808,
+   325.8424072265625,
+   0.9360537528991699
+  ],
+  "norm_std": [
+   23.844619750976562,
+   31.740581512451172,
+   0.20640084147453308,
+   113.88875579833984,
+   0.35250771045684814
+  ],
+  "pressure_unit": "kPa in the network, Pa in predict.py output",
+  "test_mach_error_pct": 4.27,
+  "test_note": "whole 3D volume, 282 unseen-blade test runs (notebook 08)"
+ },
+ "scalar_model": {
+  "file": "scalar_gp.joblib",
+  "kind": "Gaussian process per target, trained on the blade-based training runs",
+  "validation_r2": {
+   "pressure_loss": 0.97,
+   "outlet_flow_angle_deg": 1.0,
+   "outlet_mach_number": 0.95,
+   "shock_position": 0.77,
+   "shock_strength": 0.72
+  }
+ },
+ "far_shock_limit": 1.3,
+ "n_train_runs": 1231,
+ "n_train_blades": 243
+}

@@ -1,0 +1,32 @@
+# CPU:  docker compose up --build            -> http://localhost:8000/docs
+# GPU:  docker compose --profile gpu up --build api-gpu   (needs the NVIDIA Container Toolkit)
+services:
+  api:
+    build: .
+    image: blade-surrogate-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      DEVICE: cpu
+      TORCH_THREADS: "4"
+    restart: unless-stopped
+
+  api-gpu:
+    profiles: ["gpu"]
+    build:
+      context: .
+      args:
+        TORCH_INDEX: https://download.pytorch.org/whl/cu126
+    image: blade-surrogate-api:gpu
+    ports:
+      - "8000:8000"
+    environment:
+      DEVICE: cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped

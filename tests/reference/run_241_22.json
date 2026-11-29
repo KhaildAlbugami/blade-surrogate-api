@@ -1,0 +1,54 @@
+{
+ "run": "241_22_computation_1",
+ "blade": 241,
+ "inlet_angle_deg": 43.49999999999996,
+ "exit_pressure_pa": 144815.289234239,
+ "2d": {
+  "performance": {
+   "pressure_loss": 0.0282251246020969,
+   "outlet_flow_angle_deg": 41.417162168126296,
+   "outlet_mach_number": 0.7274662538558269,
+   "shock_position": 0.6953662717875394,
+   "shock_strength": 1.8504577788684373
+  },
+  "mach_mean": 0.9641625881195068,
+  "mach_max": 1.4185436964035034,
+  "inputs": {
+   "inlet_angle_deg": 43.49999999999996,
+   "outlet_static_pressure_p2": 144815.289234239,
+   "incidence_deg": -0.9998703811031788,
+   "stagger_deg": 41.05362319946289,
+   "max_thickness": 0.048601120710372925,
+   "max_thickness_pos": 0.5761838555335999,
+   "max_camber": 0.01815921626985073,
+   "max_camber_pos": 0.5761838555335999,
+   "pitch": 0.9099944829940796,
+   "solidity": 1.460509456432474
+  },
+  "mach_error_vs_cfd_pct": 2.4663985351165008
+ },
+ "3d": {
+  "performance": {
+   "pressure_loss": 0.0282251246020969,
+   "outlet_flow_angle_deg": 41.417162168126296,
+   "outlet_mach_number": 0.7274662538558269,
+   "shock_position": 0.6953662717875394,
+   "shock_strength": 1.8504577788684373
+  },
+  "mach_mean": 0.902488648891449,
+  "mach_max": 1.444300889968872,
+  "inputs": {
+   "inlet_angle_deg": 43.49999999999996,
+   "outlet_static_pressure_p2": 144815.289234239,
+   "incidence_deg": -0.9998703811031788,
+   "stagger_deg": 41.05362319946289,
+   "max_thickness": 0.048601120710372925,
+   "max_thickness_pos": 0.5761838555335999,
+   "max_camber": 0.01815921626985073,
+   "max_camber_pos": 0.5761838555335999,
+   "pitch": 0.9099944829940796,
+   "solidity": 1.460509456432474
+  },
+  "mach_error_vs_cfd_pct": 1.8240981018075788
+ }
+}
