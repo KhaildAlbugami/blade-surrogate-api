@@ -1,5 +1,5 @@
 # On a version tag (v1.0.0, ...): run the tests, build the CPU image and publish it to GitHub Container Registry.
-#   docker pull ghcr.io/khaildalbugami/blade-surrogate-api:1.0.0
+#   docker pull ghcr.io/khaildalbugami/blade-surrogate-api:v1.0.0
 name: release
 on:
   push:

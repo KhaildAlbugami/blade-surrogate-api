@@ -123,7 +123,7 @@ rather than more workers in one container. Predictions inside one process run on
 
 | | |
 |---|---|
-| Image | `docker build -t blade-surrogate-api .` (CPU), or the published `ghcr.io/khaildalbugami/blade-surrogate-api:1.0.0` |
+| Image | `docker build -t blade-surrogate-api .` (CPU), or the published `ghcr.io/khaildalbugami/blade-surrogate-api:v1.0.0` |
 | Container port | `8000` (HTTP) |
 | Health / readiness | `GET /health` returns 200 once the models are loaded (allow about 60 s at start) |
 | Configuration | environment variables only, all optional; template in [`.env.example`](.env.example). No secrets, keys or database |
@@ -132,7 +132,7 @@ rather than more workers in one container. Predictions inside one process run on
 | Scaling | one uvicorn process per container; add replicas for more throughput |
 
 ```bash
-docker run -d -p 8000:8000 --env-file .env ghcr.io/khaildalbugami/blade-surrogate-api:1.0.0
+docker run -d -p 8000:8000 --env-file .env ghcr.io/khaildalbugami/blade-surrogate-api:v1.0.0
 ```
 
 ## Tests
