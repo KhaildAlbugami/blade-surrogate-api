@@ -1,0 +1,64 @@
+[
+  {
+    "blade_id": 2,
+    "shape": {
+      "stagger_deg": 30.05585,
+      "max_thickness": 0.03669,
+      "max_thickness_pos": 0.62343,
+      "max_camber": 0.02038,
+      "max_camber_pos": 0.49659,
+      "pitch": 0.88999,
+      "solidity": 1.30146
+    },
+    "simulated_inlet_angles_deg": [
+      29.7,
+      31.7,
+      33.7,
+      35.7,
+      37.7,
+      39.7
+    ],
+    "simulated_exit_pressure_pa": 143303.461825744
+  },
+  {
+    "blade_id": 21,
+    "shape": {
+      "stagger_deg": 40.86401,
+      "max_thickness": 0.04934,
+      "max_thickness_pos": 0.67119,
+      "max_camber": 0.0317,
+      "max_camber_pos": 0.57017,
+      "pitch": 0.69999,
+      "solidity": 1.89319
+    },
+    "simulated_inlet_angles_deg": [
+      41.7,
+      43.7,
+      45.7,
+      47.7,
+      49.7,
+      51.7
+    ],
+    "simulated_exit_pressure_pa": 129705.444999802
+  },
+  {
+    "blade_id": 24,
+    "shape": {
+      "stagger_deg": 33.67945,
+      "max_thickness": 0.05504,
+      "max_thickness_pos": 0.66987,
+      "max_camber": 0.00422,
+      "max_camber_pos": 0.51921,
+      "pitch": 0.94,
+      "solidity": 1.28159
+    },
+    "simulated_inlet_angles_deg": [
+      29.6,
+      31.6,
+      33.6,
+      35.6,
+      37.6
+    ],
+    "simulated_exit_pressure_pa": 147112.98821954
+  }
+]

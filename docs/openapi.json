@@ -1,0 +1,723 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Compressor blade airflow surrogate",
+    "description": "Predicts the airflow through a transonic compressor blade row in milliseconds instead of hours of CFD. Flow maps (pressure, temperature, density, speed, Mach) for the mid-height slice (2D) or the whole blade (3D), plus 5 performance numbers and warnings. Read GET /v1/info and models/MODEL_CARD.md before relying on the numbers.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "service"
+        ],
+        "summary": "Health",
+        "description": "Liveness/readiness: 200 once the models are loaded.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/info": {
+      "get": {
+        "tags": [
+          "service"
+        ],
+        "summary": "Info",
+        "description": "What the models take and return, the training ranges, units and tested accuracy.",
+        "operationId": "info_v1_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/blades": {
+      "get": {
+        "tags": [
+          "blades"
+        ],
+        "summary": "List Blades",
+        "description": "The example blades (52 test blades the models never saw), with their shape numbers and simulated conditions.",
+        "operationId": "list_blades_v1_blades_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/blades/{blade_id}": {
+      "get": {
+        "tags": [
+          "blades"
+        ],
+        "summary": "Get Blade",
+        "description": "One example blade: shape numbers, simulated conditions, and (optionally) its grid and maps as a template for your own.",
+        "operationId": "get_blade_v1_blades__blade_id__get",
+        "parameters": [
+          {
+            "name": "blade_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Blade Id"
+            }
+          },
+          {
+            "name": "include_grid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Grid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/predict": {
+      "post": {
+        "tags": [
+          "predict"
+        ],
+        "summary": "Predict",
+        "description": "Predict for an example blade. Returns performance numbers, warnings and map statistics (maps only if return_maps).",
+        "operationId": "predict_v1_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/predict/npz": {
+      "post": {
+        "tags": [
+          "predict"
+        ],
+        "summary": "Predict Npz",
+        "description": "Same as /v1/predict but returns the full maps as a compressed NumPy .npz file (np.load(...)['mach']).",
+        "operationId": "predict_npz_v1_predict_npz_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "compressed .npz with every map in SI units",
+            "content": {
+              "application/octet-stream": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/predict/upload": {
+      "post": {
+        "tags": [
+          "predict"
+        ],
+        "summary": "Predict Upload",
+        "description": "Predict for your own blade, sent as a .npz file in the dataset's grid format.",
+        "operationId": "predict_upload_v1_predict_upload_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_predict_upload_v1_predict_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "JSON summary (output=json) or a .npz file (output=npz)",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/predict/batch": {
+      "post": {
+        "tags": [
+          "predict"
+        ],
+        "summary": "Predict Batch",
+        "description": "Many example-blade cases in one call (screening): performance numbers, max Mach and warnings for each, no maps.",
+        "operationId": "predict_batch_v1_predict_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BatchItem": {
+        "properties": {
+          "blade_id": {
+            "type": "integer",
+            "title": "Blade Id"
+          },
+          "inlet_angle_deg": {
+            "type": "number",
+            "exclusiveMaximum": 90.0,
+            "exclusiveMinimum": -90.0,
+            "title": "Inlet Angle Deg"
+          },
+          "exit_pressure_pa": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Exit Pressure Pa"
+          }
+        },
+        "type": "object",
+        "required": [
+          "blade_id",
+          "inlet_angle_deg",
+          "exit_pressure_pa"
+        ],
+        "title": "BatchItem"
+      },
+      "BatchRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BatchItem"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Items"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "2d",
+              "3d"
+            ],
+            "title": "Model",
+            "default": "2d"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "BatchRequest"
+      },
+      "BatchResponse": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "2d",
+              "3d"
+            ],
+            "title": "Model"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/BatchResult"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "total_ms": {
+            "type": "number",
+            "title": "Total Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "results",
+          "total_ms"
+        ],
+        "title": "BatchResponse"
+      },
+      "BatchResult": {
+        "properties": {
+          "blade_id": {
+            "type": "integer",
+            "title": "Blade Id"
+          },
+          "performance": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Performance"
+          },
+          "mach_max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mach Max"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "blade_id"
+        ],
+        "title": "BatchResult"
+      },
+      "Body_predict_upload_v1_predict_upload_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "title": "File",
+            "description": "Blade .npz: coords_yz (2,256,64) + sdf, wall_mask, normals_y, normals_z (256,64), or a BladeNet dataset sample"
+          },
+          "inlet_angle_deg": {
+            "type": "number",
+            "exclusiveMaximum": 90.0,
+            "exclusiveMinimum": -90.0,
+            "title": "Inlet Angle Deg"
+          },
+          "exit_pressure_pa": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Exit Pressure Pa"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "2d",
+              "3d"
+            ],
+            "title": "Model",
+            "default": "3d"
+          },
+          "output": {
+            "type": "string",
+            "enum": [
+              "json",
+              "npz"
+            ],
+            "title": "Output",
+            "default": "json"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "inlet_angle_deg",
+          "exit_pressure_pa"
+        ],
+        "title": "Body_predict_upload_v1_predict_upload_post"
+      },
+      "FieldSummary": {
+        "properties": {
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "min": {
+            "type": "number",
+            "title": "Min"
+          },
+          "max": {
+            "type": "number",
+            "title": "Max"
+          },
+          "mean": {
+            "type": "number",
+            "title": "Mean"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unit",
+          "min",
+          "max",
+          "mean"
+        ],
+        "title": "FieldSummary"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "PredictRequest": {
+        "properties": {
+          "blade_id": {
+            "type": "integer",
+            "title": "Blade Id",
+            "description": "An example blade id from GET /v1/blades (to send your own blade, use /v1/predict/upload).",
+            "examples": [
+              394
+            ]
+          },
+          "inlet_angle_deg": {
+            "type": "number",
+            "exclusiveMaximum": 90.0,
+            "exclusiveMinimum": -90.0,
+            "title": "Inlet Angle Deg",
+            "description": "Inlet flow angle in degrees.",
+            "examples": [
+              36.7
+            ]
+          },
+          "exit_pressure_pa": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Exit Pressure Pa",
+            "description": "Exit static pressure in Pa.",
+            "examples": [
+              144057
+            ]
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "2d",
+              "3d"
+            ],
+            "title": "Model",
+            "description": "'2d' = mid-height slice (256 x 64, ~5 ms on GPU); '3d' = whole blade, 32 heights wall to wall (32 x 256 x 64, ~50-70 ms on GPU).",
+            "default": "3d"
+          },
+          "return_maps": {
+            "type": "boolean",
+            "title": "Return Maps",
+            "description": "Include the flow maps as nested lists (large). For full maps prefer /v1/predict/npz.",
+            "default": false
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "pressure",
+                    "temperature",
+                    "density",
+                    "velocity",
+                    "mach"
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fields",
+            "description": "Which maps to return (default: all five)."
+          },
+          "heights": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heights",
+            "description": "3D only: which height layers to return, 0 (bottom wall) to 31 (top wall)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "blade_id",
+          "inlet_angle_deg",
+          "exit_pressure_pa"
+        ],
+        "title": "PredictRequest"
+      },
+      "PredictResponse": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "2d",
+              "3d"
+            ],
+            "title": "Model"
+          },
+          "blade": {
+            "type": "string",
+            "title": "Blade"
+          },
+          "inputs": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Inputs",
+            "description": "The 10 numbers the models used (shape numbers measured from the blade grid)."
+          },
+          "performance": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Performance",
+            "description": "pressure_loss, outlet_flow_angle_deg, outlet_mach_number, shock_position, shock_strength."
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "description": "When to be careful with this prediction. Empty = inputs inside what the models learned."
+          },
+          "inference_ms": {
+            "type": "number",
+            "title": "Inference Ms",
+            "description": "Network time for the flow maps (excludes request handling)."
+          },
+          "map_shape": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Map Shape"
+          },
+          "map_summary": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FieldSummary"
+            },
+            "type": "object",
+            "title": "Map Summary"
+          },
+          "maps": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "items": {},
+                  "type": "array"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "blade",
+          "inputs",
+          "performance",
+          "warnings",
+          "inference_ms",
+          "map_shape",
+          "map_summary"
+        ],
+        "title": "PredictResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

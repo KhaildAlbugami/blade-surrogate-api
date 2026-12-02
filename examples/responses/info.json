@@ -1,0 +1,111 @@
+{
+  "api_version": "1.0.0",
+  "device": "cpu",
+  "inputs": {
+    "inlet_angle_deg": "inlet flow angle (deg)",
+    "exit_pressure_pa": "exit static pressure (Pa)",
+    "blade": "a 256 x 64 grid: coords_yz + sdf, wall_mask, normals_y, normals_z (the 7 shape numbers are measured from it)"
+  },
+  "model_inputs": [
+    "inlet_angle_deg",
+    "outlet_static_pressure_p2",
+    "incidence_deg",
+    "stagger_deg",
+    "max_thickness",
+    "max_thickness_pos",
+    "max_camber",
+    "max_camber_pos",
+    "pitch",
+    "solidity"
+  ],
+  "training_ranges": {
+    "inlet_angle_deg": [
+      15.200000000000028,
+      68.80000000000003
+    ],
+    "outlet_static_pressure_p2": [
+      116783.333333334,
+      151023.785658431
+    ],
+    "incidence_deg": [
+      -20.49990149211137,
+      7.003676753801976
+    ],
+    "stagger_deg": [
+      10.354904174804688,
+      63.33351135253906
+    ],
+    "max_thickness": [
+      0.009786800481379,
+      0.0647406950592994
+    ],
+    "max_thickness_pos": [
+      0.5004542469978333,
+      0.7274921536445618
+    ],
+    "max_camber": [
+      0.0022392247337847,
+      0.0446073710918426
+    ],
+    "max_camber_pos": [
+      0.369044691324234,
+      0.623280942440033
+    ],
+    "pitch": [
+      0.4999849796295166,
+      0.9899978637695312
+    ],
+    "solidity": [
+      1.0747893402122544,
+      3.885975264698025
+    ]
+  },
+  "fields": {
+    "pressure": "Pa",
+    "temperature": "K",
+    "density": "kg/m3",
+    "velocity": "m/s",
+    "mach": "-"
+  },
+  "performance_numbers": [
+    "pressure_loss",
+    "outlet_flow_angle_deg",
+    "outlet_mach_number",
+    "shock_position",
+    "shock_strength"
+  ],
+  "models": {
+    "2d": {
+      "map_shape": [
+        256,
+        64
+      ],
+      "test_mach_error_pct": 4.35,
+      "run": "phys_all"
+    },
+    "3d": {
+      "map_shape": [
+        32,
+        256,
+        64
+      ],
+      "test_mach_error_pct": 4.27,
+      "run": "slice_phys_s0"
+    },
+    "performance": {
+      "kind": "Gaussian process per target, trained on the blade-based training runs",
+      "validation_r2": {
+        "pressure_loss": 0.97,
+        "outlet_flow_angle_deg": 1.0,
+        "outlet_mach_number": 0.95,
+        "shock_position": 0.77,
+        "shock_strength": 0.72
+      }
+    }
+  },
+  "notes": [
+    "Errors are relative to the CFD on 52 blades never seen in training (282 runs).",
+    "First 10 grid columns at the inlet are a boundary artifact of the data; ignore them.",
+    "Read the warnings in every response."
+  ]
+}

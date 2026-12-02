@@ -1,0 +1,20 @@
+{
+  "model": "2d",
+  "items": [
+    {
+      "blade_id": 241,
+      "inlet_angle_deg": 43.5,
+      "exit_pressure_pa": 144815
+    },
+    {
+      "blade_id": 241,
+      "inlet_angle_deg": 45.5,
+      "exit_pressure_pa": 144815
+    },
+    {
+      "blade_id": 99999,
+      "inlet_angle_deg": 40,
+      "exit_pressure_pa": 140000
+    }
+  ]
+}

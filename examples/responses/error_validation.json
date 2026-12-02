@@ -1,0 +1,16 @@
+{
+  "detail": [
+    {
+      "type": "greater_than",
+      "loc": [
+        "body",
+        "exit_pressure_pa"
+      ],
+      "msg": "Input should be greater than 0",
+      "input": -5,
+      "ctx": {
+        "gt": 0.0
+      }
+    }
+  ]
+}

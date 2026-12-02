@@ -1,0 +1,39 @@
+{
+  "model": "2d",
+  "results": [
+    {
+      "blade_id": 241,
+      "performance": {
+        "pressure_loss": 0.028225124613682085,
+        "outlet_flow_angle_deg": 41.41717483356187,
+        "outlet_mach_number": 0.7274669386421121,
+        "shock_position": 0.6953662718353563,
+        "shock_strength": 1.8504577788193657
+      },
+      "mach_max": 1.4185439348220825,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "blade_id": 241,
+      "performance": {
+        "pressure_loss": 0.036825516350202675,
+        "outlet_flow_angle_deg": 41.62161697089951,
+        "outlet_mach_number": 0.7140154165031565,
+        "shock_position": 0.60002533248741,
+        "shock_strength": 1.9266121271874181
+      },
+      "mach_max": 1.4231319427490234,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "blade_id": 99999,
+      "performance": null,
+      "mach_max": null,
+      "warnings": [],
+      "error": "blade 99999 is not an example blade; see GET /v1/blades, or send your own with /v1/predict/upload"
+    }
+  ],
+  "total_ms": 70.1
+}

@@ -1,0 +1,62 @@
+{
+  "model": "3d",
+  "blade": "blade 241",
+  "inputs": {
+    "inlet_angle_deg": 43.5,
+    "outlet_static_pressure_p2": 144815.0,
+    "incidence_deg": -0.9998703811031362,
+    "stagger_deg": 41.05362319946289,
+    "max_thickness": 0.048601120710372925,
+    "max_thickness_pos": 0.5761838555335999,
+    "max_camber": 0.01815921626985073,
+    "max_camber_pos": 0.5761838555335999,
+    "pitch": 0.9099944829940796,
+    "solidity": 1.460509456432474
+  },
+  "performance": {
+    "pressure_loss": 0.028225124613682085,
+    "outlet_flow_angle_deg": 41.41717483356187,
+    "outlet_mach_number": 0.7274669386421121,
+    "shock_position": 0.6953662718353563,
+    "shock_strength": 1.8504577788193657
+  },
+  "warnings": [],
+  "map_shape": [
+    32,
+    256,
+    64
+  ],
+  "map_summary": {
+    "pressure": {
+      "unit": "Pa",
+      "min": 53097.60546875,
+      "max": 223700.796875,
+      "mean": 106295.515625
+    },
+    "temperature": {
+      "unit": "K",
+      "min": 265.14398193359375,
+      "max": 430.16241455078125,
+      "mean": 317.61334228515625
+    },
+    "density": {
+      "unit": "kg/m3",
+      "min": 0.4954345226287842,
+      "max": 1.8547396659851074,
+      "mean": 1.153672695159912
+    },
+    "velocity": {
+      "unit": "m/s",
+      "min": 0.0,
+      "max": 471.1378173828125,
+      "mean": 317.01458740234375
+    },
+    "mach": {
+      "unit": "-",
+      "min": 0.0,
+      "max": 1.444300889968872,
+      "mean": 0.9024894833564758
+    }
+  },
+  "maps": null
+}

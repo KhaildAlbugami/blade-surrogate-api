@@ -13,6 +13,10 @@ For each blade and operating point it returns:
 
 The models are frozen; nothing is trained here. Read [`models/MODEL_CARD.md`](models/MODEL_CARD.md) before relying on the numbers.
 
+**Release:** service version 1.0.0, git tag `v1.0.0` (see [`CHANGELOG.md`](CHANGELOG.md)).
+**API reference:** [`docs/API.md`](docs/API.md) (fields, units, errors, limitations), [`docs/openapi.json`](docs/openapi.json),
+real sample requests and responses in [`examples/requests`](examples/requests) / [`examples/responses`](examples/responses).
+
 ## Quick start
 
 ### With Docker (recommended)
@@ -115,6 +119,22 @@ between its two usual positions. Inputs outside the training ranges are extrapol
 One process holds all models (about 0.55 GB of memory in the CPU container, about 1.3 GB with a GPU). To serve more requests, run more containers behind a load balancer
 rather than more workers in one container. Predictions inside one process run one at a time.
 
+## Deployment
+
+| | |
+|---|---|
+| Image | `docker build -t blade-surrogate-api .` (CPU), or the published `ghcr.io/khaildalbugami/blade-surrogate-api:1.0.0` |
+| Container port | `8000` (HTTP) |
+| Health / readiness | `GET /health` returns 200 once the models are loaded (allow about 60 s at start) |
+| Configuration | environment variables only, all optional; template in [`.env.example`](.env.example). No secrets, keys or database |
+| Resources | CPU: about 0.6 GB RAM, 1–4 cores; GPU image: about 1.3 GB GPU memory. Image size about 2.3 GB (CPU) |
+| State | none: models and example blades are inside the image; nothing is written to disk |
+| Scaling | one uvicorn process per container; add replicas for more throughput |
+
+```bash
+docker run -d -p 8000:8000 --env-file .env ghcr.io/khaildalbugami/blade-surrogate-api:1.0.0
+```
+
 ## Tests
 
 ```bash
@@ -132,7 +152,8 @@ models/         frozen model files + manifest, normalization and model card
 data/           52 example blades (test set) and the conditions they were simulated at
 tests/          API tests + reference answers from the research code
 tools/          scripts that packed the models and test references from the research project (not needed to run the API)
-examples/       Python client example
+examples/       Python client example + sample requests and real responses
+docs/           API reference and OpenAPI spec
 ```
 
 ## About the models

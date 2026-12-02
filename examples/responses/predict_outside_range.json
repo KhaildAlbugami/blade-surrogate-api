@@ -1,0 +1,64 @@
+{
+  "model": "2d",
+  "blade": "blade 241",
+  "inputs": {
+    "inlet_angle_deg": 43.5,
+    "outlet_static_pressure_p2": 100000.0,
+    "incidence_deg": -0.9998703811031362,
+    "stagger_deg": 41.05362319946289,
+    "max_thickness": 0.048601120710372925,
+    "max_thickness_pos": 0.5761838555335999,
+    "max_camber": 0.01815921626985073,
+    "max_camber_pos": 0.5761838555335999,
+    "pitch": 0.9099944829940796,
+    "solidity": 1.460509456432474
+  },
+  "performance": {
+    "pressure_loss": 0.028227192310479647,
+    "outlet_flow_angle_deg": 42.741223251148234,
+    "outlet_mach_number": 0.8148010884272731,
+    "shock_position": 0.6953786578726093,
+    "shock_strength": 1.8504700955014157
+  },
+  "warnings": [
+    "outlet_static_pressure_p2 = 1e+05 is outside the training range [1.168e+05, 1.51e+05]: this is extrapolation; expect larger errors.",
+    "blade 241 was only simulated at 145 kPa exit pressure; other exit pressures were never tested for this blade."
+  ],
+  "map_shape": [
+    256,
+    64
+  ],
+  "map_summary": {
+    "pressure": {
+      "unit": "Pa",
+      "min": 51650.66796875,
+      "max": 223848.90625,
+      "mean": 92744.859375
+    },
+    "temperature": {
+      "unit": "K",
+      "min": 255.18324279785156,
+      "max": 420.4903869628906,
+      "mean": 300.90350341796875
+    },
+    "density": {
+      "unit": "kg/m3",
+      "min": 0.5333875417709351,
+      "max": 1.8483796119689941,
+      "mean": 1.0651626586914062
+    },
+    "velocity": {
+      "unit": "m/s",
+      "min": 0.0,
+      "max": 488.843994140625,
+      "mean": 369.34130859375
+    },
+    "mach": {
+      "unit": "-",
+      "min": 0.0,
+      "max": 1.5262507200241089,
+      "mean": 1.069808006286621
+    }
+  },
+  "maps": null
+}
